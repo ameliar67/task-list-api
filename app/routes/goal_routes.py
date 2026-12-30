@@ -63,7 +63,12 @@ def update_task(goal_id):
     goal.title = request_body["title"]
     db.session.commit()
 
-    return Response(status=204, mimetype="application/json")
+    response_body = {
+        "id": goal.id,
+        "title": goal.title
+    }
+
+    return response_body
 
 
 @goal_bp.delete("/<goal_id>")

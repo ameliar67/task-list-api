@@ -148,11 +148,12 @@ def test_update_goal(client, one_goal):
     })
 
     get_response = client.get("/goals/1")
+    response_body = response.get_json()
 
     # Assert
     # ---- Complete Assertions Here ----
     # assertion 1 goes here
-    assert response.status_code == 204
+    assert response_body['title'] == "Updated Goal Title"
     # assertion 2 goes here
     assert response.mimetype == "application/json"
     # assertion 3 goes here
